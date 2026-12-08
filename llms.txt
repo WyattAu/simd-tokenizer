@@ -1,10 +1,10 @@
 # simd-tokenizer
 
-> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+> Safe SWAR-accelerated whitespace token estimator with optional exact tiktoken backend. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
 
 ## Crates
 
-- [simd-tokenizer](https://docs.rs/simd-tokenizer): v?, 
+- [simd-tokenizer](https://docs.rs/simd-tokenizer): v1.0.0, Safe SWAR-accelerated whitespace token estimator with optional exact tiktoken backend
 
 ## Docs
 
