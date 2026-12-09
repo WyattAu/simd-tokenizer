@@ -5,6 +5,21 @@ Changelog](https://keepachangelog.com/): versions follow [semver](https://semver
 
 ## [Unreleased]
 
+### Rejected: AVX2 fast path (audit 2026-12-09 wave 2)
+
+- Probed and measured an AVX2 whitespace-split kernel against the SWAR
+  path; **rejected on two independent grounds**, see
+  [docs/AVX2-FEASIBILITY.md](docs/AVX2-FEASIBILITY.md):
+  1. On rustc 1.100.1 no AVX2 intrinsic call is reachable from safe library
+     code — `#![forbid(unsafe_code)]` cannot be kept intact.
+  2. Measured speedup on ≥KB inputs was **1.2-1.5×** (median), below the
+     ≥2× acceptance gate and far below the audit's 3-5× estimate.
+- Evidence tooling (no library changes): `src/bin/avx2_ab.rs` —
+  differential AVX2 ≡ SWAR ≡ scalar prover + side-by-side timing harness
+  (contains the package's only `unsafe`, in the harness, not the library);
+  `tests/avx2_differential.rs` — wires the differential suite into
+  `cargo test` (active under `RUSTFLAGS="-C target-feature=+avx2"`).
+
 ## [0.1.2] - 2026-09-12
 
 ### Added
