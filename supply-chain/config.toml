@@ -188,6 +188,10 @@ criteria = "safe-to-run"
 version = "0.2.17"
 criteria = "safe-to-run"
 
+[[exemptions.pin-project-lite]]
+version = "0.2.19"
+criteria = "safe-to-run"
+
 [[exemptions.plotters]]
 version = "0.3.7"
 criteria = "safe-to-run"
@@ -296,8 +300,16 @@ criteria = "safe-to-deploy"
 version = "1.0.151"
 criteria = "safe-to-run"
 
+[[exemptions.serde_json]]
+version = "1.0.157"
+criteria = "safe-to-run"
+
 [[exemptions.simd-tokenizer]]
 version = "0.1.2"
+criteria = "safe-to-deploy"
+
+[[exemptions.simd-tokenizer]]
+version = "1.0.0"
 criteria = "safe-to-deploy"
 
 [[exemptions.slab]]
