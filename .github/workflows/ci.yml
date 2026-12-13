@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   quality:
-    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@d04e214db0f31bd96a42fa18f40bd3dabd1029c1
+    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@dbdb85612ced8f887d4a2b84ec8a5f98524a0c08
     with:
       tier: c
       all-features: true
