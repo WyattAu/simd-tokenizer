@@ -55,6 +55,15 @@ feature, plus the `TokenEstimator` dispatch enum.
 | REQ-ST-200 | `test_trait_object_usage`, `test_o200k_trait_object_usage`, `test_estimator_send_sync` | unit |
 | REQ-ST-201 | `test_o200k_debug_does_not_panic` | unit |
 
+## IO lane
+
+Declared per the io-lanes contract (2026-12-13). Lanes: `native-only`,
+`io_uring`, `both` (IO behind a trait), `wasm` (pure logic, stdio, clock, fs).
+
+| Crate | Lane | Reason |
+|-------|------|--------|
+| simd-tokenizer | wasm | Pure tokenizer library (SWAR plus optional tiktoken); the `avx2_ab` helper bin is a native-only x86 benchmark and not part of the library lane. |
+
 ## Test Count
 
 - 62 `#[test]` functions across unit and integration suites.
