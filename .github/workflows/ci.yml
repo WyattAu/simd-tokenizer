@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   quality:
-    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@kit-v1
+    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@d04e214db0f31bd96a42fa18f40bd3dabd1029c1
     with:
       tier: c
       all-features: true
@@ -18,3 +18,5 @@ jobs:
       miri: true
       embedded: true
       bench-regression: true
+      # criterion wall-clock records + parent-commit comparison (advisory).
+      bench-ingest: true
