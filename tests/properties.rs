@@ -8,6 +8,10 @@
 //! 4. The SWAR path matches the scalar reference byte-for-byte on every
 //!    input (covers all chunk-boundary alignments).
 
+// proptest is native-only (rusty-fork -> wait-timeout does not compile for
+// wasm, io-lanes 2026-12-13); the unit tests still run under wasmtime.
+#![cfg(not(target_family = "wasm"))]
+
 use proptest::prelude::*;
 use simd_tokenizer::{scalar_count_splits, SimdWhitespaceTokenizer, TokenCounter};
 

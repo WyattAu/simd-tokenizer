@@ -14,6 +14,11 @@
 //!   against the library SWAR dispatch and the scalar reference, printing
 //!   `DIFFERENTIAL PASS`.
 
+// Spawning a child process is not possible on wasm (io-lanes 2026-12-13):
+// this differential harness is native-only; the unit tests still run under
+// wasmtime.
+#![cfg(not(target_family = "wasm"))]
+
 use std::process::Command;
 
 #[test]

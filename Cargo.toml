@@ -38,6 +38,11 @@ name = "iai_hot_path"
 harness = false
 
 [dev-dependencies]
+
+# proptest (rusty-fork -> wait-timeout), criterion and iai-callgrind do not
+# compile for wasm (io-lanes 2026-12-13): native-only test/bench dependencies;
+# the unit tests still run under wasmtime.
+[target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
 proptest = "1"
 criterion = { version = "0.5", features = ["html_reports"] }
 # Deterministic CI perf gate (instruction counts; needs valgrind to run).
